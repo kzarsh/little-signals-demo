@@ -897,3 +897,117 @@ body.focus-phone .companion-panel {
     grid-template-columns: 1fr;
   }
 }
+
+/* Real Mobile Device Native-App Experience (Fixes tall sticky topbar & nested scroll) */
+@media (max-width: 640px) {
+  html, body {
+    background: var(--bg);
+  }
+
+  .topbar {
+    position: static;
+    padding: 8px 12px;
+    gap: 8px;
+    background: var(--bg);
+  }
+
+  .brand-wrap {
+    gap: 7px;
+  }
+
+  .brand-dot {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+    border-radius: 8px;
+  }
+
+  .brand-title {
+    font-size: 14px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .topbar-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .seg-btn {
+    font-size: 11px;
+    padding: 4px 9px;
+  }
+
+  #btnFocus {
+    display: none;
+  }
+
+  #btnApiModal {
+    font-size: 11px;
+    padding: 4px 9px;
+  }
+
+  .workspace {
+    padding: 0 0 84px 0;
+    gap: 16px;
+  }
+
+  .phone-column {
+    width: 100%;
+  }
+
+  .phone-shell {
+    max-width: 100%;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .phone-screen {
+    border-radius: 0;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    background: var(--bg);
+  }
+
+  .phone-status {
+    display: none;
+  }
+
+  .phone-content {
+    overflow: visible;
+    padding: 10px 14px 16px;
+  }
+
+  .phone-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    padding: 7px 6px calc(10px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -4px 16px rgba(35, 42, 38, 0.08);
+  }
+
+  .companion-panel {
+    padding: 0 14px 10px;
+  }
+
+  .panel-card {
+    padding: 14px 15px;
+    border-radius: 14px;
+  }
+
+  .panel-card h2 {
+    font-size: 17px;
+  }
+
+  .toast {
+    bottom: 76px;
+  }
+}

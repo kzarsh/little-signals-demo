@@ -753,6 +753,15 @@
     else renderStories(content);
   }
 
+  function scrollToTopOnMobile() {
+    if (window.innerWidth <= 640) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      const content = document.getElementById("phoneContent");
+      if (content) content.scrollTop = 0;
+    }
+  }
+
   function renderApiModalText() {
     document.getElementById("apiModalTitle").textContent = t("apiTitle");
     document.getElementById("apiModalDesc").textContent = t("apiDesc");
@@ -839,6 +848,7 @@
           state.tab = tab;
         }
         renderAll();
+        scrollToTopOnMobile();
       });
     });
 
