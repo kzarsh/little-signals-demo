@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Little Signals — Concept, Diagrams & UI Deck</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  :root {
+    --bg: #FAF7F2;
+    --card: #FFFFFF;
+    --border: #E8E0D5;
+    --ink: #242A27;
+    --muted: #5F6B64;
+    --sage: #3F6A58;
+    --sage-light: #EAF2EE;
+    --sage-mid: #7EA393;
+    --terra: #C86D4B;
+    --terra-light: #FBF0EB;
+    --amber: #D99B43;
+    --amber-light: #FDF6E7;
+    --slate: #4A6274;
+    --slate-light: #EEF3F6;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #E5E0D8;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+    line-height: 1.5;
+  }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    background: var(--bg);
+    margin: 0 auto;
+    padding: 15mm 16mm 14mm 16mm;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .serif {
+    font-family: "Georgia", "Songti SC", "STSong", serif;
+  }
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .page-header .brand {
+    font-weight: 700;
+    color: var(--sage);
+    letter-spacing: 0.08em;
+  }
+  .page-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: var(--muted);
+  }
+  h1 {
+    margin: 0;
+    font-size: 32px;
+    line-height: 1.15;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  h2 {
+    margin: 0 0 6px 0;
+    font-size: 19px;
+    line-height: 1.25;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  h3 {
+    margin: 0 0 5px 0;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  p {
+    margin: 0 0 6px 0;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .pill-sage { background: var(--sage-light); color: var(--sage); }
+  .pill-terra { background: var(--terra-light); color: var(--terra); }
+  .pill-slate { background: var(--slate-light); color: var(--slate); }
+  .pill-amber { background: var(--amber-light); color: #9C691F; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+  /* Cover accents */
+  .cover-hero {
+    background: linear-gradient(135deg, #F3EEE6 0%, #EAF2EE 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 14px 0;
+    position: relative;
+  }
+  .metric-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 10px;
+    text-align: center;
+  }
+  .metric-num {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--sage);
+    line-height: 1.2;
+  }
+  .metric-label {
+    font-size: 9.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Phone Mockup */
+  .phone-frame {
+    width: 100%;
+    background: #1C211E;
+    border-radius: 28px;
+    padding: 8px;
+    box-shadow: 0 10px 24px rgba(36, 42, 39, 0.12);
+  }
+  .phone-screen {
+    background: var(--bg);
+    border-radius: 21px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 168mm;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .phone-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 14px 5px;
+    font-size: 8.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .phone-notch {
+    width: 54px;
+    height: 12px;
+    background: #1C211E;
+    border-radius: 99px;
+  }
+  .phone-body {
+    padding: 6px 11px 10px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .phone-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+    background: #FFFFFF;
+    padding: 6px 4px 7px;
+    text-align: center;
+    font-size: 7.8px;
+    color: var(--muted);
+  }
+  .phone-nav .active {
+    color: var(--sage);
+    font-weight: 700;
+  }
+  .ui-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px 9px;
+  }
+  .ui-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .ui-sub {
+    font-size: 8.5px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .ui-chip {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 99px;
+    font-size: 7.5px;
+    font-weight: 600;
+  }
+  .callout-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .callout-item {
+    display: flex;
+    gap: 7px;
+    align-items: flex-start;
+    font-size: 9.5px;
+    color: var(--muted);
+    line-height: 1.38;
+  }
+  .callout-num {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .callout-num.terra { background: var(--terra); }
+  .callout-num.slate { background: var(--slate); }
+
+  .quote-strip {
+    border-left: 3px solid var(--terra);
+    background: var(--terra-light);
+    padding: 7px 11px;
+    border-radius: 0 8px 8px 0;
+    font-size: 10px;
+    color: #5C3221;
+    font-style: italic;
+  }
+  table.clean {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5px;
+  }
+  table.clean th {
+    text-align: left;
+    background: var(--sage-light);
+    color: var(--sage);
+    padding: 6px 8px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+  }
+  table.clean td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    color: var(--ink);
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1: COVER & CONCEPT OVERVIEW ==================== -->
+<section class="page">
+  <div class="page-header">
+    <span class="brand">LITTLE SIGNALS · CONCEPT &amp; UI DECK</span>
+    <span>GRADUATE APPLICATION PORTFOLIO · 2026</span>
+  </div>
+
+  <div style="display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;">
+    <span class="pill pill-sage">Parent-Mediated Early Intervention</span>
+    <span class="pill pill-terra">HCI &amp; Learning Sciences</span>
+    <span class="pill pill-slate">v1 → v2 Prototype + v3 AI Vision</span>
+  </div>
+
+  <h1 class="serif">Little Signals</h1>
+  <p style="font-size:13.5px; color:#3D4A43; margin-top:4px; margin-bottom:0;">
+    面向早期干预家庭的低负担反思工具：帮家长读懂孩子细微、模糊的非语言沟通信号
+  </p>
+  <p style="font-size:10.5px; color:var(--muted); margin-top:2px;">
+    A Low-Burden Mobile Reflection Tool for Caregivers to Explore Ambiguous Early Communication Cues
+  </p>
+
+  <!-- Hero Editorial Illustration + Side-by-Side Bubbles -->
+  <div class="cover-hero" style="padding:12px; background:#FFFFFF;">
+    <div style="position:relative; border-radius:11px; overflow:hidden; background:#FAF7F2; border:1px solid var(--border); height:228px;">
+      <img src="assets/cupboard_editorial.jpg" alt="Parent and toddler at cupboard" style="width:100%; height:100%; object-fit:cover; object-position:38% 50%; display:block;" />
+      <!-- Floating Side-by-Side Interpretation Bubbles overlaid on right cream space -->
+      <div style="position:absolute; right:12px; top:14px; width:176px; display:flex; flex-direction:column; gap:7px;">
+        <div style="background:rgba(255,255,255,0.95); border:1px solid #E8E0D5; border-radius:9px; padding:6px 9px; box-shadow:0 3px 10px rgba(36,42,39,0.06);">
+          <div style="font-size:8.5px; font-weight:700; color:#242A27;">● Wants something inside?</div>
+          <div style="font-size:7.3px; color:#5F6B64; margin-left:9px;">Requesting · Hanen</div>
+        </div>
+        <div style="background:rgba(234,242,238,0.96); border:1.5px solid #3F6A58; border-radius:9px; padding:6px 9px; box-shadow:0 3px 10px rgba(63,106,88,0.12);">
+          <div style="font-size:8.5px; font-weight:800; color:#3F6A58;">✓ Turn-taking door game?</div>
+          <div style="font-size:7.3px; color:#2F5243; margin-left:9px;">Social Interaction · ESDM</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.95); border:1px solid #E8E0D5; border-radius:9px; padding:6px 9px; box-shadow:0 3px 10px rgba(36,42,39,0.06);">
+          <div style="font-size:8.5px; font-weight:700; color:#242A27;">● Sensory rhythm &amp; calm?</div>
+          <div style="font-size:7.3px; color:#5F6B64; margin-left:9px;">Self-Regulation · SCERTS</div>
+        </div>
+      </div>
+      <!-- Bottom caption bar -->
+      <div style="position:absolute; left:10px; right:10px; bottom:9px; background:rgba(255,255,255,0.94); border:1px solid #E8E0D5; border-radius:8px; padding:5px 10px; font-size:9px; color:#242A27;">
+        <strong style="color:#3F6A58;">Core Insight:</strong> Same cupboard gesture, multiple possible communicative intents — explore side by side, try gently, and wait.
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 Key Metrics / Principles -->
+  <div class="grid-4" style="margin-bottom:12px;">
+    <div class="metric-box">
+      <div class="metric-num">10–15s</div>
+      <div class="metric-label">单次微互动 One Exchange<br/>告别长视频疲惫</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-num">3 Lenses</div>
+      <div class="metric-label">并排多解读假设<br/>不做单一标准答案</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-num">O.W.L.</div>
+      <div class="metric-label">停顿 / 模仿 / 轮流<br/>干预老师温和范例</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-num">No AI Goal</div>
+      <div class="metric-label">终极评估目标<br/>脱离 AI 后回应提升</div>
+    </div>
+  </div>
+
+  <!-- Three Slices Priority Box -->
+  <div class="card" style="margin-bottom:10px;">
+    <h3 style="color:var(--sage); margin-bottom:7px;">核心聚焦切口与优先级（对齐申请文书第 6、7、9 段）</h3>
+    <div class="grid-3">
+      <div style="background:var(--sage-light); border-radius:9px; padding:9px 10px;">
+        <span class="pill pill-sage" style="background:#fff; margin-bottom:4px;">Priority #1 · 核心大脑</span>
+        <div style="font-size:11px; font-weight:700; margin-bottom:3px;">模糊非语言沟通意图</div>
+        <div style="font-size:9.3px; color:#3B4D45; line-height:1.4;">
+          聚焦 1.5–4 岁前语言期细微手势（开柜门、移开手），将同一行为拆解为多种大白话解读 + 轻临床意图标签。
+        </div>
+      </div>
+      <div style="background:var(--terra-light); border-radius:9px; padding:9px 10px;">
+        <span class="pill pill-terra" style="background:#fff; margin-bottom:4px;">Priority #2 · 行动与评估</span>
+        <div style="font-size:11px; font-weight:700; margin-bottom:3px;">O.W.L. 温和回应与等待</div>
+        <div style="font-size:9.3px; color:#5C3D31; line-height:1.4;">
+          用干预老师范例（停顿、模仿声音、轮流开门）引导试探并记录反应；也是 v3 评估脱离 AI 后回应度的指标。
+        </div>
+      </div>
+      <div style="background:var(--slate-light); border-radius:9px; padding:9px 10px;">
+        <span class="pill pill-slate" style="background:#fff; margin-bottom:4px;">Priority #3 · 场景边界</span>
+        <div style="font-size:11px; font-weight:700; margin-bottom:3px;">三类日常微场景</div>
+        <div style="font-size:9.3px; color:#3A4D5B; line-height:1.4;">
+          严格限定在 <strong>Meals（进餐）/ Play（玩耍）/ Shared Reading（共读）</strong>，收窄研究变量并组织匿名案例库。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="quote-strip">
+    “A camera could have captured my son moving my hand, but it would have missed the sneeze from the night before. AI could ask, ‘What happened earlier?’” — Little Signals 核心人机协同哲学
+  </div>
+
+  <div class="page-footer">
+    <span>Little Signals · Concept, Diagrams &amp; UI Specification</span>
+    <span>Page 1 / 6</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2: COMPETITIVE POSITIONING & THEORETICAL FOUNDATION ==================== -->
+<section class="page">
+  <div class="page-header">
+    <span class="brand">LITTLE SIGNALS</span>
+    <span>01 · COMPETITIVE GAP &amp; CLINICAL THEORY</span>
+  </div>
+
+  <h2 class="serif">竞品空白定位与四大英文权威理论底座</h2>
+  <p>现有商业与临床工具要么依赖稀缺治疗师排期，要么偏“诊断打分/派发打卡任务”，在<strong>低负担单片段 × 多解读共创</strong>交集上存在显著空白。</p>
+
+  <!-- 2x2 Strategic Positioning SVG -->
+  <div class="card" style="padding:12px; margin:8px 0 12px 0;">
+    <svg viewBox="0 0 640 232" width="100%" height="212" xmlns="http://www.w3.org/2000/svg">
+      <!-- Background quadrant tint -->
+      <rect x="65" y="18" width="545" height="178" rx="8" fill="#FAF7F2" stroke="#E8E0D5"/>
+      <!-- Sweet spot highlight (top-right) -->
+      <rect x="337" y="18" width="273" height="89" rx="0" fill="#EAF2EE" opacity="0.85"/>
+      <!-- Axes -->
+      <line x1="337" y1="18" x2="337" y2="196" stroke="#B8C2BC" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <line x1="65" y1="107" x2="610" y2="107" stroke="#B8C2BC" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+      <!-- Axis Labels -->
+      <text x="337" y="11" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3F6A58">▲ 低负担 / 日常单次微片段（Low Burden · One Exchange）</text>
+      <text x="337" y="212" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5F6B64">▼ 高负担 / 长视频或强临床排期（High Burden · Full Video / Clinic）</text>
+      <text x="20" y="104" text-anchor="middle" font-size="9" font-weight="700" fill="#5F6B64" transform="rotate(-90 20 104)">专家/AI 给单一答案</text>
+      <text x="626" y="104" text-anchor="middle" font-size="9" font-weight="700" fill="#3F6A58" transform="rotate(90 626 104)">多解读探索 · 家长主导</text>
+
+      <!-- Competitor Dots -->
+      <!-- Bottom-left: GoReact / Torsh / Cognoa -->
+      <circle cx="140" cy="154" r="6" fill="#7A8A94"/>
+      <text x="151" y="152" font-size="9" font-weight="700" fill="#242A27">GoReact / Torsh</text>
+      <text x="151" y="163" font-size="8" fill="#5F6B64">长视频时间轴专家批注</text>
+
+      <circle cx="215" cy="128" r="6" fill="#7A8A94"/>
+      <text x="226" y="126" font-size="9" font-weight="700" fill="#242A27">Cognoa</text>
+      <text x="226" y="137" font-size="8" fill="#5F6B64">FDA 视频早筛诊断</text>
+
+      <!-- Top-left: SpeakEasy / VARA / LENA / Generic LLM -->
+      <circle cx="135" cy="56" r="6" fill="#C86D4B"/>
+      <text x="146" y="54" font-size="9" font-weight="700" fill="#242A27">SpeakEasy / VARA</text>
+      <text x="146" y="65" font-size="8" fill="#5F6B64">自上而下派发练习任务</text>
+
+      <circle cx="242" cy="84" r="6" fill="#C86D4B"/>
+      <text x="253" y="82" font-size="9" font-weight="700" fill="#242A27">LENA</text>
+      <text x="253" y="93" font-size="8" fill="#5F6B64">纯音频对话轮次统计</text>
+
+      <circle cx="180" cy="36" r="5.5" fill="#D99B43"/>
+      <text x="190" y="39" font-size="8.5" font-weight="700" fill="#8C5B12">通用大模型聊天框（易武断下结论）</text>
+
+      <!-- Bottom-right: PACT / VIG / Marte Meo -->
+      <circle cx="430" cy="150" r="6.5" fill="#4A6274"/>
+      <text x="442" y="148" font-size="9" font-weight="700" fill="#242A27">PACT / VIG / Marte Meo</text>
+      <text x="442" y="159" font-size="8" fill="#5F6B64">循证临床视频反馈（依赖治疗师 1v1）</text>
+
+      <circle cx="482" cy="124" r="5.5" fill="#4A6274"/>
+      <text x="493" y="127" font-size="8.5" font-weight="700" fill="#242A27">AACessTalk (CHI)</text>
+
+      <!-- Top-right STAR: Little Signals -->
+      <circle cx="478" cy="58" r="14" fill="#3F6A58" opacity="0.18"/>
+      <circle cx="478" cy="58" r="8" fill="#3F6A58"/>
+      <text x="478" y="61" text-anchor="middle" font-size="9" font-weight="800" fill="#FFFFFF">★</text>
+      <rect x="494" y="36" width="110" height="44" rx="8" fill="#FFFFFF" stroke="#3F6A58" stroke-width="1.5"/>
+      <text x="502" y="51" font-size="10" font-weight="800" fill="#3F6A58">Little Signals</text>
+      <text x="502" y="63" font-size="8" fill="#242A27">单片段 + 语音笔记</text>
+      <text x="502" y="73" font-size="8" fill="#242A27">并排多解读 + AI 反问</text>
+    </svg>
+  </div>
+
+  <!-- 4 Authoritative English Books -->
+  <h3 style="color:var(--sage); margin-bottom:8px;">四大英文权威著作如何直接映射到界面设计</h3>
+  <div class="grid-2" style="gap:10px; margin-bottom:10px;">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <span class="pill pill-sage">Book 01 · The Hanen Centre</span>
+        <span style="font-size:8.5px; color:var(--muted);">Fern Sussman</span>
+      </div>
+      <div style="font-size:11.5px; font-weight:700; margin-bottom:4px;"><em>More Than Words</em></div>
+      <p style="font-size:9.5px; margin-bottom:4px;"><strong>核心理论</strong>：三大沟通功能（Behavior Regulation / Social Interaction / Joint Attention）；Requester 阶段（拉/推大人手）；家长 <strong>O.W.L.</strong>（观察-等待-倾听）。</p>
+      <p style="font-size:9.2px; color:var(--sage); margin:0;"><strong>→ 界面落点</strong>：并排假设卡片的底层意图分类；老师范例中的“停顿等待”。</p>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <span class="pill pill-terra">Book 02 · ESDM</span>
+        <span style="font-size:8.5px; color:var(--muted);">Rogers, Dawson &amp; Vismara</span>
+      </div>
+      <div style="font-size:11.5px; font-weight:700; margin-bottom:4px;"><em>An Early Start for Your Child with Autism</em></div>
+      <p style="font-size:9.5px; margin-bottom:4px;"><strong>核心理论</strong>：在日常活动（进餐、玩耍、共读）中建立<strong>共享注意三角</strong>与<strong>来回轮流互动（Turn-Taking）</strong>。</p>
+      <p style="font-size:9.2px; color:var(--terra); margin:0;"><strong>→ 界面落点</strong>：开柜门案例中“轮流开门并等待孩子是否继续游戏”的互动闭环。</p>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <span class="pill pill-slate">Book 03 · SCERTS &amp; Uniquely Human</span>
+        <span style="font-size:8.5px; color:var(--muted);">Barry Prizant &amp; Amy Wetherby</span>
+      </div>
+      <div style="font-size:11.5px; font-weight:700; margin-bottom:4px;"><em>The SCERTS Model / Uniquely Human</em></div>
+      <p style="font-size:9.5px; margin-bottom:4px;"><strong>核心理论</strong>：<strong>行为即沟通</strong>（重复动作、推开手往往是情绪/感官调节而非不配合）；交互支持（改变家长回应，而非强迫孩子顺从）。</p>
+      <p style="font-size:9.2px; color:var(--slate); margin:0;"><strong>→ 界面落点</strong>：并排卡第 3 视角“感官/情绪自我调节”；去医疗化、非评判的产品语气。</p>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <span class="pill pill-amber">Book 04 · Project ImPACT</span>
+        <span style="font-size:8.5px; color:var(--muted);">Ingersoll &amp; Dvortcsak</span>
+      </div>
+      <div style="font-size:11.5px; font-weight:700; margin-bottom:4px;"><em>Teaching Social Communication to Children with Autism</em></div>
+      <p style="font-size:9.5px; margin-bottom:4px;"><strong>核心理论</strong>：从无意识行为向有意识沟通（Intentional Communication）过渡；跟随孩子焦点、模仿声音、自然扩充。</p>
+      <p style="font-size:9.2px; color:#9C691F; margin:0;"><strong>→ 界面落点</strong>：干预老师范例库中的“模仿孩子发声（Imitating a sound）”与顺应焦点策略。</p>
+    </div>
+  </div>
+
+  <!-- Why not swallowed by LLMs -->
+  <div class="card" style="background:#F3F7F5; border-color:#CFE0D7; padding:9px 12px;">
+    <div style="font-size:10.5px; font-weight:700; color:var(--sage); margin-bottom:3px;">为什么不会被通用大模型（如 GPT-6.3 Astra）替代？</div>
+    <div style="font-size:9.5px; color:#2F3D36; line-height:1.45;">
+      通用大模型擅长“描述画面并给出自信结论”，但 Little Signals 通过<strong>① 30 秒零 Prompt 低疲惫工作流</strong>、<strong>② 强制并排呈现不确定性（而非单一答案）</strong>、<strong>③ 跨天假设验证的私有孩子信号档案</strong>、以及<strong>④ 真实干预老师与匿名家庭案例库</strong>，将底座多模态能力封装为符合临床伦理的 HCI 反思工具。
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Little Signals · Competitive Positioning &amp; Clinical Theory</span>
+    <span>Page 2 / 6</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3: EVOLUTION & END-TO-END WORKFLOW DIAGRAMS ==================== -->
+<section class="page">
+  <div class="page-header">
+    <span class="brand">LITTLE SIGNALS</span>
+    <span>02 · PRODUCT EVOLUTION &amp; CAREGIVER WORKFLOW</span>
+  </div>
+
+  <h2 class="serif">产品演进示意图（v1 → v2 → v3）与完整操作流程</h2>
+  <p>严格保留申请文书的真实演进逻辑：v1 快速原型 → 家长实测暴露两大痛点 → v2 轻量化与多假设重构 → v3 读研阶段 AI 协同构想。</p>
+
+  <!-- Diagram 1: v1 -> v2 -> v3 Evolution -->
+  <div class="card" style="padding:12px; margin:8px 0 12px 0;">
+    <div style="font-size:10.5px; font-weight:700; color:var(--sage); margin-bottom:6px;">示意图 A：三阶段设计演进路径（Design Evolution）</div>
+    <svg viewBox="0 0 640 206" width="100%" height="192" xmlns="http://www.w3.org/2000/svg">
+      <!-- Stage 1: v1 -->
+      <rect x="6" y="10" width="142" height="184" rx="10" fill="#FAF7F2" stroke="#D5CCC0" stroke-width="1.3"/>
+      <rect x="6" y="10" width="142" height="28" rx="10" fill="#E8E0D5"/>
+      <text x="77" y="28" text-anchor="middle" font-size="9.5" font-weight="800" fill="#242A27">v1 初版原型（第 6 段）</text>
+      <text x="16" y="56" font-size="8.8" font-weight="700" fill="#242A27">• 知情同意上传短视频</text>
+      <text x="16" y="74" font-size="8.8" font-weight="700" fill="#242A27">• 标记困惑瞬间</text>
+      <text x="16" y="92" font-size="8.8" font-weight="700" fill="#242A27">• 3 个引导问题回溯：</text>
+      <text x="22" y="106" font-size="8" fill="#5F6B64">1) Before the gesture?</text>
+      <text x="22" y="118" font-size="8" fill="#5F6B64">2) How did you respond?</text>
+      <text x="22" y="130" font-size="8" fill="#5F6B64">3) Child's next move?</text>
+      <text x="16" y="150" font-size="8.8" font-weight="700" fill="#242A27">• 干预老师回应范例</text>
+      <text x="16" y="168" font-size="8.8" font-weight="700" fill="#242A27">• 三场景匿名案例库</text>
+      <text x="22" y="181" font-size="7.8" fill="#5F6B64">Meals · Play · Reading</text>
+
+      <!-- Arrow 1 -->
+      <path d="M150 102 L166 102" stroke="#C86D4B" stroke-width="2"/>
+      <polygon points="164,97 173,102 164,107" fill="#C86D4B"/>
+
+      <!-- Breakdown Box -->
+      <rect x="174" y="26" width="128" height="152" rx="10" fill="#FBF0EB" stroke="#C86D4B" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text x="238" y="46" text-anchor="middle" font-size="9.5" font-weight="800" fill="#C86D4B">家长实测痛点</text>
+      <rect x="184" y="58" width="108" height="48" rx="7" fill="#FFFFFF" stroke="#EBC9BA"/>
+      <text x="192" y="73" font-size="8.5" font-weight="700" fill="#C86D4B">痛点 1：疲惫感</text>
+      <text x="192" y="86" font-size="7.8" fill="#5F6B64">劳累一天后，很少有</text>
+      <text x="192" y="97" font-size="7.8" fill="#5F6B64">人想看完整长视频</text>
+
+      <rect x="184" y="115" width="108" height="52" rx="7" fill="#FFFFFF" stroke="#EBC9BA"/>
+      <text x="192" y="130" font-size="8.5" font-weight="700" fill="#C86D4B">痛点 2：解读分歧</text>
+      <text x="192" y="143" font-size="7.8" fill="#5F6B64">对同一个手势，家长</text>
+      <text x="192" y="154" font-size="7.8" fill="#5F6B64">之间的理解截然不同</text>
+
+      <!-- Arrow 2 -->
+      <path d="M304 102 L320 102" stroke="#3F6A58" stroke-width="2"/>
+      <polygon points="318,97 327,102 318,107" fill="#3F6A58"/>
+
+      <!-- Stage 2: v2 -->
+      <rect x="328" y="10" width="146" height="184" rx="10" fill="#EAF2EE" stroke="#3F6A58" stroke-width="1.8"/>
+      <rect x="328" y="10" width="146" height="28" rx="10" fill="#3F6A58"/>
+      <text x="401" y="28" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">v2 实测改版（第 7 段）</text>
+      <text x="338" y="56" font-size="8.8" font-weight="700" fill="#242A27">• 收窄为单次微片段</text>
+      <text x="344" y="69" font-size="7.8" fill="#3B4D45">One Exchange (10–15s)</text>
+      <text x="338" y="88" font-size="8.8" font-weight="700" fill="#242A27">• 语音笔记 Voice Notes</text>
+      <text x="344" y="101" font-size="7.8" fill="#3B4D45">30 秒轻记录，零打字负担</text>
+      <text x="338" y="120" font-size="8.8" font-weight="700" fill="#242A27">• 并排展示多种解读</text>
+      <text x="344" y="133" font-size="7.8" fill="#3B4D45">Side-by-side hypotheses</text>
+      <text x="338" y="152" font-size="8.8" font-weight="700" fill="#242A27">• 选 1 种试探并记录</text>
+      <text x="344" y="165" font-size="7.8" fill="#3B4D45">如轮流开柜门并停顿等待</text>
+      <text x="344" y="177" font-size="7.8" fill="#3B4D45">观察孩子是否继续游戏</text>
+
+      <!-- Arrow 3 -->
+      <path d="M476 102 L492 102" stroke="#4A6274" stroke-width="2" stroke-dasharray="3 2"/>
+      <polygon points="490,97 499,102 490,107" fill="#4A6274"/>
+
+      <!-- Stage 3: v3 -->
+      <rect x="500" y="10" width="134" height="184" rx="10" fill="#EEF3F6" stroke="#4A6274" stroke-width="1.5"/>
+      <rect x="500" y="10" width="134" height="28" rx="10" fill="#4A6274"/>
+      <text x="567" y="28" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF">v3 读研构想（第 9 段）</text>
+      <text x="510" y="56" font-size="8.8" font-weight="700" fill="#242A27">• AI 视觉线索识别</text>
+      <text x="516" y="69" font-size="7.8" fill="#4A6274">捕捉移开手/视线偏移</text>
+      <text x="510" y="89" font-size="8.8" font-weight="700" fill="#242A27">• AI 主动反问上下文</text>
+      <text x="516" y="102" font-size="7.8" fill="#4A6274">"What happened earlier?"</text>
+      <text x="510" y="122" font-size="8.8" font-weight="700" fill="#242A27">• 融入家庭隐性记忆</text>
+      <text x="516" y="135" font-size="7.8" fill="#4A6274">补足昨晚打喷嚏等背景</text>
+      <text x="510" y="155" font-size="8.8" font-weight="700" fill="#242A27">• 脱 AI 评估指标</text>
+      <text x="516" y="168" font-size="7.8" fill="#4A6274">无 AI 辅助时日常自发</text>
+      <text x="516" y="179" font-size="7.8" fill="#4A6274">沟通回应度是否提升</text>
+    </svg>
+  </div>
+
+  <!-- Diagram 2: End-to-End Caregiver Operational Flow -->
+  <div class="card" style="padding:12px;">
+    <div style="font-size:10.5px; font-weight:700; color:var(--sage); margin-bottom:6px;">示意图 B：软件核心操作闭环流程图（以“开柜门”为例）</div>
+    <svg viewBox="0 0 640 248" width="100%" height="236" xmlns="http://www.w3.org/2000/svg">
+      <!-- Row 1: Steps 1 -> 2 -> 3 -->
+      <rect x="8" y="10" width="186" height="68" rx="10" fill="#FAF7F2" stroke="#3F6A58" stroke-width="1.3"/>
+      <circle cx="24" cy="27" r="9" fill="#3F6A58"/>
+      <text x="24" y="30" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">1</text>
+      <text x="39" y="30" font-size="10" font-weight="700" fill="#242A27">Capture 单次微片段</text>
+      <text x="18" y="47" font-size="8.3" fill="#5F6B64">勾选知情同意 → 裁切 10–15s 片段</text>
+      <text x="18" y="61" font-size="8.3" fill="#5F6B64">点击标记困惑瞬间（0:05 开柜门）</text>
+
+      <path d="M196 44 L222 44" stroke="#3F6A58" stroke-width="1.8"/>
+      <polygon points="220,39 228,44 220,49" fill="#3F6A58"/>
+
+      <rect x="228" y="10" width="186" height="68" rx="10" fill="#FAF7F2" stroke="#C86D4B" stroke-width="1.3"/>
+      <circle cx="244" cy="27" r="9" fill="#C86D4B"/>
+      <text x="244" y="30" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">2</text>
+      <text x="259" y="30" font-size="10" font-weight="700" fill="#242A27">30s 语音笔记 + 三问</text>
+      <text x="238" y="47" font-size="8.3" fill="#5F6B64">按住口述当下场景（免打字减负）</text>
+      <text x="238" y="61" font-size="8.3" fill="#5F6B64">轻引导：之前 / 我怎么回 / 孩子反应</text>
+
+      <path d="M416 44 L442 44" stroke="#3F6A58" stroke-width="1.8"/>
+      <polygon points="440,39 448,44 440,49" fill="#3F6A58"/>
+
+      <rect x="448" y="10" width="184" height="68" rx="10" fill="#EAF2EE" stroke="#3F6A58" stroke-width="1.6"/>
+      <circle cx="464" cy="27" r="9" fill="#3F6A58"/>
+      <text x="464" y="30" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">3</text>
+      <text x="479" y="30" font-size="10" font-weight="700" fill="#3F6A58">并排探索多解读假设</text>
+      <text x="458" y="47" font-size="8.3" fill="#242A27">A. 想要柜内物品（Requesting）</text>
+      <text x="458" y="60" font-size="8.3" fill="#3F6A58" font-weight="700">B. 邀请轮流游戏（Turn-taking）</text>
+      <text x="458" y="72" font-size="8.3" fill="#242A27">C. 声音节奏安抚（Regulation）</text>
+
+      <!-- Vertical connector down -->
+      <path d="M540 80 L540 108" stroke="#3F6A58" stroke-width="1.8"/>
+      <polygon points="535,105 540,113 545,105" fill="#3F6A58"/>
+
+      <!-- Row 2: Steps 6 <- 5 <- 4 -->
+      <rect x="448" y="114" width="184" height="72" rx="10" fill="#FDF6E7" stroke="#D99B43" stroke-width="1.4"/>
+      <circle cx="464" cy="131" r="9" fill="#D99B43"/>
+      <text x="464" y="134" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">4</text>
+      <text x="479" y="134" font-size="10" font-weight="700" fill="#242A27">选定假设与老师范例</text>
+      <text x="458" y="151" font-size="8.3" fill="#5C4418">选中解读 B → 查看温和回应范例：</text>
+      <text x="458" y="164" font-size="8.3" font-weight="700" fill="#242A27">“轮流开一次柜门，微笑并停顿等待”</text>
+      <text x="458" y="177" font-size="7.8" fill="#5F6B64">同步可翻看匿名家庭同类玩耍故事</text>
+
+      <path d="M446 150 L420 150" stroke="#3F6A58" stroke-width="1.8"/>
+      <polygon points="422,145 414,150 422,155" fill="#3F6A58"/>
+
+      <rect x="228" y="114" width="186" height="72" rx="10" fill="#FAF7F2" stroke="#3F6A58" stroke-width="1.3"/>
+      <circle cx="244" cy="131" r="9" fill="#3F6A58"/>
+      <text x="244" y="134" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">5</text>
+      <text x="259" y="134" font-size="10" font-weight="700" fill="#242A27">日常现实中温和试探</text>
+      <text x="238" y="151" font-size="8.3" fill="#5F6B64">放下手机，在下次日常互动里尝试</text>
+      <text x="238" y="164" font-size="8.3" fill="#5F6B64">用 O.W.L. 停顿观察：孩子是否接招</text>
+      <text x="238" y="177" font-size="8.3" fill="#3F6A58">（继续开柜门 / 看向你 / 发出声音）</text>
+
+      <path d="M226 150 L200 150" stroke="#3F6A58" stroke-width="1.8"/>
+      <polygon points="202,145 194,150 202,155" fill="#3F6A58"/>
+
+      <rect x="8" y="114" width="186" height="72" rx="10" fill="#EEF3F6" stroke="#4A6274" stroke-width="1.4"/>
+      <circle cx="24" cy="131" r="9" fill="#4A6274"/>
+      <text x="24" y="134" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">6</text>
+      <text x="39" y="134" font-size="10" font-weight="700" fill="#242A27">记录反应与信号沉淀</text>
+      <text x="18" y="151" font-size="8.3" fill="#3A4D5B">一键记录孩子反应 + 语音复盘</text>
+      <text x="18" y="164" font-size="8.3" fill="#3A4D5B">沉淀为该孩子专属的“家庭信号词典”</text>
+      <text x="18" y="177" font-size="7.8" fill="#5F6B64">可选：彻底脱敏后分享进社区故事库</text>
+
+      <!-- Bottom Loopback banner -->
+      <rect x="8" y="202" width="624" height="36" rx="9" fill="#EAF2EE" stroke="#3F6A58" stroke-dasharray="4 3"/>
+      <text x="320" y="218" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3F6A58">
+        长期闭环价值（Scaffolding &amp; Fading）：从“借助工具拆解单次微片段” → “逐步内化观察与等待直觉，脱离工具依然敏锐回应”
+      </text>
+      <text x="320" y="231" text-anchor="middle" font-size="8.3" fill="#4A6274">
+        Each cycle builds the child's unique communication map while training caregiver responsiveness in everyday life.
+      </text>
+    </svg>
+  </div>
+
+  <div class="page-footer">
+    <span>Little Signals · Evolution &amp; End-to-End Workflow</span>
+    <span>Page 3 / 6</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4: HIGH-FIDELITY UI MOCKUPS (v2 PROTOTYPE) ==================== -->
+<section class="page">
+  <div class="page-header">
+    <span class="brand">LITTLE SIGNALS</span>
+    <span>03 · MOBILE UI MOCKUPS · CURRENT PROTOTYPE (v2)</span>
+  </div>
+
+  <h2 class="serif">核心界面高保真示意（v2 实测改版）</h2>
+  <p>左图展示 <strong>30 秒低负担单片段与语音记录（Capture）</strong>；右图展示最具辨识度的 <strong>并排多解读 + 干预老师范例（Explore）</strong>。</p>
+
+  <div class="grid-2" style="gap:16px; margin-top:6px; align-items:start;">
+    <!-- PHONE 1: CAPTURE -->
+    <div>
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-status">
+            <span>9:41</span>
+            <div class="phone-notch"></div>
+            <span>5G · 92%</span>
+          </div>
+          <div class="phone-body">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-size:12px; font-weight:800; color:var(--ink);">Capture One Exchange</div>
+                <div style="font-size:7.8px; color:var(--muted);">Play · Tonight, 8:15 PM</div>
+              </div>
+              <span class="ui-chip" style="background:var(--sage-light); color:var(--sage);">v2 Prototype</span>
+            </div>
+
+            <!-- Consent pill -->
+            <div style="background:#EEF3F6; border-radius:7px; padding:5px 7px; font-size:7.5px; color:#3A4D5B; display:flex; align-items:center; gap:5px;">
+              <span style="color:var(--sage); font-weight:800;">✓</span>
+              <span><strong>Family-only consent:</strong> Stored privately; anonymized before any story sharing.</span>
+            </div>
+
+            <!-- Simulated Video Player + Trim -->
+            <div class="ui-card" style="padding:6px;">
+              <div style="position:relative; border-radius:7px; overflow:hidden; height:94px; background:#F3ECE1;">
+                <img src="assets/cupboard_editorial.jpg" alt="Cupboard exchange preview" style="width:100%; height:100%; object-fit:cover; object-position:50% 45%; display:block;" />
+                <div style="position:absolute; left:7px; top:7px; background:#C86D4B; color:#fff; padding:2px 7px; border-radius:99px; font-size:7.3px; font-weight:700;">
+                  ★ Puzzling · 0:05
+                </div>
+                <div style="position:absolute; right:8px; bottom:8px; width:24px; height:24px; border-radius:50%; background:rgba(36,42,39,0.72); color:#fff; display:flex; align-items:center; justify-content:center; font-size:9px;">
+                  ▶
+                </div>
+              </div>
+              <!-- Trim Timeline -->
+              <div style="margin-top:5px;">
+                <div style="display:flex; justify-content:space-between; font-size:7.3px; color:var(--muted); margin-bottom:3px;">
+                  <span>Trimmed: <strong style="color:var(--sage);">0:02 – 0:14 (12s)</strong></span>
+                  <span style="color:var(--terra); font-weight:700;">● Mark moment</span>
+                </div>
+                <div style="height:14px; background:#EFEAE2; border-radius:5px; position:relative; overflow:hidden;">
+                  <div style="position:absolute; left:14%; width:64%; top:0; bottom:0; background:#DCECE4; border-left:3px solid var(--sage); border-right:3px solid var(--sage);"></div>
+                  <div style="position:absolute; left:42%; top:2px; width:10px; height:10px; border-radius:50%; background:var(--terra); border:1.5px solid #fff;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Voice Note Recorder -->
+            <div class="ui-card" style="background:var(--terra-light); border-color:#ECC8B8;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <span style="font-size:8.5px; font-weight:700; color:var(--terra);">● Voice Note (No typing needed)</span>
+                <span style="font-size:7.5px; color:var(--terra);">0:18</span>
+              </div>
+              <!-- Waveform -->
+              <div style="display:flex; align-items:center; gap:2.5px; height:18px; margin-bottom:4px;">
+                <div style="width:18px; height:18px; border-radius:50%; background:var(--terra); color:#fff; font-size:8px; display:flex; align-items:center; justify-content:center; margin-right:4px;">▶</div>
+                <div style="width:3px; height:7px; background:var(--terra); border-radius:2px;"></div>
+                <div style="width:3px; height:13px; background:var(--terra); border-radius:2px;"></div>
+                <div style="width:3px; height:16px; background:var(--terra); border-radius:2px;"></div>
+                <div style="width:3px; height:9px; background:var(--terra); border-radius:2px;"></div>
+                <div style="width:3px; height:15px; background:var(--terra); border-radius:2px;"></div>
+                <div style="width:3px; height:11px; background:var(--terra); border-radius:2px;"></div>
+                <div style="width:3px; height:17px; background:var(--terra); border-radius:2px;"></div>
+                <div style="width:3px; height:8px; background:var(--terra); border-radius:2px;"></div>
+                <div style="width:3px; height:14px; background:var(--terra); border-radius:2px;"></div>
+                <div style="width:3px; height:6px; background:var(--terra); border-radius:2px;"></div>
+              </div>
+              <div style="font-size:7.8px; color:#5A3323; font-style:italic; line-height:1.35;">
+                “He opened the kitchen cupboard three times and glanced back at me. My partner thought he wanted a snack, I wondered if it was a game.”
+              </div>
+            </div>
+
+            <!-- 3 Guiding Questions -->
+            <div class="ui-card">
+              <div style="font-size:8.5px; font-weight:700; color:var(--ink); margin-bottom:4px;">3 Quick Guiding Questions</div>
+              <div style="font-size:7.6px; color:var(--muted); display:flex; flex-direction:column; gap:3px;">
+                <div><strong style="color:var(--sage);">1. Before:</strong> We just finished dinner cleanup.</div>
+                <div><strong style="color:var(--sage);">2. My response:</strong> I asked "Do you want a snack?"</div>
+                <div><strong style="color:var(--sage);">3. Next:</strong> He closed the door and opened it again.</div>
+              </div>
+            </div>
+
+            <div style="background:var(--sage); color:#fff; text-align:center; padding:7px; border-radius:9px; font-size:9px; font-weight:700; margin-top:auto;">
+              Explore Possible Interpretations →
+            </div>
+          </div>
+          <div class="phone-nav">
+            <span>Moments</span>
+            <span class="active">● Capture</span>
+            <span>Explore</span>
+            <span>Stories</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Callouts for Phone 1 -->
+      <div class="card" style="margin-top:8px; padding:9px 11px;">
+        <ul class="callout-list">
+          <li class="callout-item"><span class="callout-num">1</span><span><strong>12 秒单次互动裁切</strong>：解决实测痛点 1，疲惫家长无需回看整段长视频。</span></li>
+          <li class="callout-item"><span class="callout-num terra">2</span><span><strong>语音笔记优先</strong>：口述即转写，同步自然回答文书第 6 段经典的 3 个引导问题。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PHONE 2: EXPLORE SIDE-BY-SIDE -->
+    <div>
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-status">
+            <span>9:42</span>
+            <div class="phone-notch"></div>
+            <span>5G · 92%</span>
+          </div>
+          <div class="phone-body">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-size:12px; font-weight:800; color:var(--ink);">Explore Interpretations</div>
+                <div style="font-size:7.8px; color:var(--muted);">Cupboard Door · 12s Exchange</div>
+              </div>
+              <span class="ui-chip" style="background:var(--terra-light); color:var(--terra);">Side by Side</span>
+            </div>
+
+            <!-- Side-by-Side 3 Interpretations -->
+            <div style="font-size:8px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em;">
+              What might this gesture mean? (Compare 3 lenses)
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:5px;">
+              <!-- Lens A -->
+              <div class="ui-card" style="padding:6px; opacity:0.85;">
+                <span class="ui-chip" style="background:var(--amber-light); color:#9C691F; margin-bottom:3px;">Lens A</span>
+                <div style="font-size:8.2px; font-weight:700; line-height:1.25; margin-bottom:3px;">Wants an item inside</div>
+                <div style="font-size:7px; color:var(--muted); line-height:1.3;">Requesting<br/><em>Hanen</em></div>
+              </div>
+              <!-- Lens B (Selected) -->
+              <div class="ui-card" style="padding:6px; background:var(--sage-light); border:1.6px solid var(--sage);">
+                <span class="ui-chip" style="background:var(--sage); color:#fff; margin-bottom:3px;">✓ Exploring</span>
+                <div style="font-size:8.2px; font-weight:800; color:var(--sage); line-height:1.25; margin-bottom:3px;">Inviting a turn-taking game</div>
+                <div style="font-size:7px; color:#2F5243; line-height:1.3;">Social Interaction<br/><em>ESDM</em></div>
+              </div>
+              <!-- Lens C -->
+              <div class="ui-card" style="padding:6px; opacity:0.85;">
+                <span class="ui-chip" style="background:var(--slate-light); color:var(--slate); margin-bottom:3px;">Lens C</span>
+                <div style="font-size:8.2px; font-weight:700; line-height:1.25; margin-bottom:3px;">Sound &amp; rhythm calm</div>
+                <div style="font-size:7px; color:var(--muted); line-height:1.3;">Regulation<br/><em>SCERTS</em></div>
+              </div>
+            </div>
+
+            <!-- Teacher Co-Designed Response -->
+            <div class="ui-card" style="background:#FFFFFF; border-left:3.5px solid var(--sage);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+                <span style="font-size:8.2px; font-weight:800; color:var(--sage);">Intervention Teacher Suggestion</span>
+                <span class="ui-chip" style="background:var(--sage-light); color:var(--sage);">O.W.L. Wait</span>
+              </div>
+              <div style="font-size:8.8px; font-weight:700; color:var(--ink); line-height:1.35; margin-bottom:4px;">
+                “Open the cupboard door once in turn, smile, then pause and wait quietly to see whether he continues the game.”
+              </div>
+              <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                <span class="ui-chip" style="background:#F3EFE8; color:var(--muted);">Try pausing 3–5s</span>
+                <span class="ui-chip" style="background:#F3EFE8; color:var(--muted);">Imitate door sound ("creak!")</span>
+              </div>
+            </div>
+
+            <!-- Log Child's Real Response -->
+            <div class="ui-card" style="background:#FAF7F2;">
+              <div style="font-size:8.3px; font-weight:700; color:var(--ink); margin-bottom:5px;">
+                After trying this, how did your child respond?
+              </div>
+              <div style="display:flex; flex-direction:column; gap:4px;">
+                <div style="background:var(--sage); color:#fff; padding:5px 8px; border-radius:7px; font-size:8px; font-weight:700; display:flex; justify-content:space-between;">
+                  <span>✓ He smiled and opened it for his turn!</span>
+                  <span>Logged</span>
+                </div>
+                <div style="background:#fff; border:1px solid var(--border); padding:4.5px 8px; border-radius:7px; font-size:7.8px; color:var(--muted);">
+                  He pointed or showed a different cue
+                </div>
+                <div style="background:#fff; border:1px solid var(--border); padding:4.5px 8px; border-radius:7px; font-size:7.8px; color:var(--muted);">
+                  He walked away / not interested right now
+                </div>
+              </div>
+            </div>
+
+            <!-- Link to anonymized story -->
+            <div class="ui-card" style="background:var(--slate-light); border-color:#D2DFE7; padding:6px 8px;">
+              <div style="font-size:7.8px; font-weight:700; color:var(--slate);">Related Anonymized Story · Play</div>
+              <div style="font-size:7.5px; color:#3A4D5B; margin-top:2px;">
+                “How another family turned repetitive drawer opening into a 6-turn peek-a-boo routine →”
+              </div>
+            </div>
+          </div>
+          <div class="phone-nav">
+            <span>Moments</span>
+            <span>Capture</span>
+            <span class="active">● Explore</span>
+            <span>Stories</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Callouts for Phone 2 -->
+      <div class="card" style="margin-top:8px; padding:9px 11px;">
+        <ul class="callout-list">
+          <li class="callout-item"><span class="callout-num">3</span><span><strong>大白话并排 + 轻临床标签</strong>：解决实测痛点 2（家长分歧），既温暖友好又体现专业深度。</span></li>
+          <li class="callout-item"><span class="callout-num slate">4</span><span><strong>现实试探与结果记录</strong>：把“选解读 → 轮流开门停顿 → 记录反应”闭环固化在单屏内。</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Little Signals · Mobile UI Mockups (v2 Current Prototype)</span>
+    <span>Page 4 / 6</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5: v3 MASTER'S AI VISION & VISUAL CUE RECOGNITION ==================== -->
+<section class="page">
+  <div class="page-header">
+    <span class="brand">LITTLE SIGNALS</span>
+    <span>04 · MASTER'S VISION (v3) · AI CUE RECOGNITION &amp; EVALUATION</span>
+  </div>
+
+  <h2 class="serif">v3 读研构想：AI 图像线索识别、主动反问与脱 AI 评估</h2>
+  <p>清晰区分于 v2 已落地原型，本页展示第 9 段的读研核心研究构想：<strong>AI 负责捕捉画面微线索并诚实暴露“上下文盲区”，通过提问把解读权还给家长</strong>。</p>
+
+  <div style="display:grid; grid-template-columns: 1.02fr 0.98fr; gap:15px; margin-top:6px; align-items:start;">
+    <!-- LEFT: v3 iPhone Mockup with AI Computer Vision Bounding Box Overlay -->
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="phone-status">
+          <span>9:45</span>
+          <div class="phone-notch"></div>
+          <span>5G · 91%</span>
+        </div>
+        <div class="phone-body">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:11.5px; font-weight:800; color:var(--ink);">AI Co-Reflection</div>
+              <div style="font-size:7.6px; color:var(--slate);">Master's Research Preview · v3</div>
+            </div>
+            <span class="ui-chip" style="background:var(--slate); color:#fff;">AI Assisted</span>
+          </div>
+
+          <!-- AI Visual Cue Recognition Frame (Hand-Moving Scene + CV Bounding Boxes) -->
+          <div class="ui-card" style="padding:6px; background:#1D2421; border-color:#2E3B35;">
+            <svg viewBox="0 0 240 132" width="100%" height="118" xmlns="http://www.w3.org/2000/svg">
+              <!-- Play rug warm scene -->
+              <rect x="0" y="0" width="240" height="132" rx="7" fill="#F2ECE2"/>
+              <ellipse cx="120" cy="116" rx="102" ry="18" fill="#E3D7C5"/>
+              <!-- Wooden toy blocks -->
+              <rect x="148" y="88" width="24" height="22" rx="3" fill="#D99B43" stroke="#8C6D4F" stroke-width="1"/>
+              <rect x="176" y="94" width="20" height="16" rx="3" fill="#7EA393" stroke="#3F6A58" stroke-width="1"/>
+
+              <!-- Child torso + face glancing aside -->
+              <circle cx="72" cy="44" r="17" fill="#F0CBB0" stroke="#7A5B3E" stroke-width="1.2"/>
+              <path d="M56 38 Q70 22 89 35 Q85 24 72 24 Q58 26 56 38 Z" fill="#4A3A31"/>
+              <circle cx="78" cy="44" r="1.8" fill="#242A27"/>
+              <path d="M56 62 L88 62 L92 108 L52 108 Z" fill="#C86D4B"/>
+
+              <!-- Child hand gently moving parent's hand away -->
+              <path d="M84 74 L126 76" stroke="#F0CBB0" stroke-width="9" stroke-linecap="round"/>
+              <!-- Parent hand coming from right -->
+              <path d="M214 66 L142 78" stroke="#E8BE9E" stroke-width="12" stroke-linecap="round"/>
+              <circle cx="136" cy="78" r="8" fill="#E8BE9E" stroke="#7A5B3E" stroke-width="1"/>
+              <circle cx="126" cy="76" r="6" fill="#F0CBB0" stroke="#7A5B3E" stroke-width="1"/>
+
+              <!-- AI COMPUTER VISION RECOGNITION OVERLAYS -->
+              <!-- Bounding Box 1: Hand-moving cue -->
+              <rect x="110" y="59" width="48" height="36" rx="5" fill="#C86D4B" fill-opacity="0.14" stroke="#C86D4B" stroke-width="1.6" stroke-dasharray="4 2"/>
+              <rect x="106" y="43" width="88" height="14" rx="4" fill="#C86D4B"/>
+              <text x="150" y="52.5" text-anchor="middle" font-size="7" font-weight="700" fill="#FFFFFF">Hand-move · 0:03</text>
+
+              <!-- Bounding Box 2: Gaze shift -->
+              <rect x="52" y="25" width="40" height="36" rx="5" fill="#3F6A58" fill-opacity="0.12" stroke="#3F6A58" stroke-width="1.4" stroke-dasharray="3 2"/>
+              <rect x="10" y="10" width="82" height="14" rx="4" fill="#3F6A58"/>
+              <text x="51" y="19.5" text-anchor="middle" font-size="7" font-weight="700" fill="#FFFFFF">Gaze shift · 0:04</text>
+
+              <!-- Motion vector arrow -->
+              <path d="M128 99 L154 99" stroke="#C86D4B" stroke-width="1.8"/>
+              <polygon points="152,96 158,99 152,102" fill="#C86D4B"/>
+              <text x="142" y="110" text-anchor="middle" font-size="6.8" font-weight="700" fill="#C86D4B">push vector</text>
+            </svg>
+            <div style="display:flex; justify-content:space-between; font-size:7.2px; color:#C4D2CB; margin-top:4px; padding:0 2px;">
+              <span>AI detected 2 subtle cues · 0.8s pause</span>
+              <span style="color:#F0B39A;">⚠ Context missing</span>
+            </div>
+          </div>
+
+          <!-- Context Gap + AI Proactive Question -->
+          <div class="ui-card" style="background:var(--slate-light); border:1.4px solid var(--slate);">
+            <div style="font-size:7.6px; font-weight:700; color:var(--slate); margin-bottom:2px;">
+              AI Context Prompt · Camera Blind Spot
+            </div>
+            <div style="font-size:10px; font-weight:800; color:var(--ink); margin-bottom:3px;">
+              “What happened earlier?”
+            </div>
+            <div style="font-size:7.5px; color:#3A4D5B; line-height:1.35;">
+              I noticed him gently moving your hand away at 0:03, but I can't see what happened before this moment. Was there a routine or surprise linked to this toy?
+            </div>
+          </div>
+
+          <!-- Caregiver Voice Context Input -->
+          <div class="ui-card" style="background:var(--terra-light); border-color:#ECC8B8;">
+            <div style="font-size:7.6px; font-weight:700; color:var(--terra); margin-bottom:2px;">
+              Caregiver Family Memory (Voice Reply)
+            </div>
+            <div style="font-size:8px; color:#5A3323; font-style:italic; line-height:1.35;">
+              “Last night I sneezed loudly right when I touched these blocks — he froze, then giggled!”
+            </div>
+          </div>
+
+          <!-- Refreshed Co-Created Interpretations -->
+          <div class="ui-card" style="background:var(--sage-light); border-color:var(--sage);">
+            <div style="font-size:7.8px; font-weight:800; color:var(--sage); margin-bottom:3px;">
+              Updated Side-by-Side Hypotheses (With Your Context)
+            </div>
+            <div style="font-size:7.7px; color:#242A27; line-height:1.4;">
+              <strong>1. Anticipating the funny sneeze game</strong> (Social Play)<br/>
+              <strong>2. Checking if the loud sound will happen again</strong> (Caution / Regulation)
+            </div>
+          </div>
+        </div>
+        <div class="phone-nav">
+          <span>Moments</span>
+          <span>Capture</span>
+          <span>Explore</span>
+          <span class="active">● v3 AI</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Sequence Diagram + Evaluation Without AI -->
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <!-- Human-in-the-loop Sequence SVG -->
+      <div class="card" style="padding:11px;">
+        <h3 style="color:var(--slate); margin-bottom:6px;">AI 协同解读交互逻辑（Human-in-the-Loop）</h3>
+        <svg viewBox="0 0 290 198" width="100%" height="186" xmlns="http://www.w3.org/2000/svg">
+          <!-- Columns -->
+          <rect x="10" y="6" width="76" height="22" rx="6" fill="#EAF2EE" stroke="#3F6A58"/>
+          <text x="48" y="20" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3F6A58">家长 Caregiver</text>
+          <line x1="48" y1="28" x2="48" y2="190" stroke="#C6D5CD" stroke-dasharray="3 3"/>
+
+          <rect x="112" y="6" width="84" height="22" rx="6" fill="#EEF3F6" stroke="#4A6274"/>
+          <text x="154" y="20" text-anchor="middle" font-size="8.5" font-weight="700" fill="#4A6274">AI 线索引擎</text>
+          <line x1="154" y1="28" x2="154" y2="190" stroke="#C5D2DA" stroke-dasharray="3 3"/>
+
+          <rect x="218" y="6" width="64" height="22" rx="6" fill="#FBF0EB" stroke="#C86D4B"/>
+          <text x="250" y="20" text-anchor="middle" font-size="8.5" font-weight="700" fill="#C86D4B">孩子 Child</text>
+          <line x1="250" y1="28" x2="250" y2="190" stroke="#E5C5B7" stroke-dasharray="3 3"/>
+
+          <!-- Step 1 -->
+          <path d="M52 46 L148 46" stroke="#3F6A58" stroke-width="1.5"/>
+          <polygon points="146,42 153,46 146,50" fill="#3F6A58"/>
+          <text x="100" y="42" text-anchor="middle" font-size="7.5" fill="#242A27">1. 上传 12s 片段</text>
+
+          <!-- Step 2 -->
+          <rect x="114" y="56" width="80" height="24" rx="5" fill="#EEF3F6" stroke="#4A6274" stroke-width="1"/>
+          <text x="154" y="66" text-anchor="middle" font-size="7.2" font-weight="700" fill="#4A6274">2. 视觉定位微线索</text>
+          <text x="154" y="76" text-anchor="middle" font-size="6.8" fill="#5F6B64">手部推开 + 视线偏移</text>
+
+          <!-- Step 3 -->
+          <path d="M148 96 L54 96" stroke="#4A6274" stroke-width="1.5"/>
+          <polygon points="56,92 49,96 56,100" fill="#4A6274"/>
+          <text x="100" y="92" text-anchor="middle" font-size="7.5" font-weight="700" fill="#4A6274">3. 反问: What happened earlier?</text>
+
+          <!-- Step 4 -->
+          <path d="M52 122 L148 122" stroke="#C86D4B" stroke-width="1.5"/>
+          <polygon points="146,118 153,122 146,126" fill="#C86D4B"/>
+          <text x="100" y="118" text-anchor="middle" font-size="7.5" font-weight="700" fill="#C86D4B">4. 语音补全昨晚打喷嚏</text>
+
+          <!-- Step 5 -->
+          <path d="M148 146 L54 146" stroke="#3F6A58" stroke-width="1.5"/>
+          <polygon points="56,142 49,146 56,150" fill="#3F6A58"/>
+          <text x="100" y="142" text-anchor="middle" font-size="7.5" fill="#242A27">5. 刷新并排假设与范例</text>
+
+          <!-- Step 6 -->
+          <path d="M52 174 L244 174" stroke="#3F6A58" stroke-width="2"/>
+          <polygon points="242,170 249,174 242,178" fill="#3F6A58"/>
+          <text x="150" y="170" text-anchor="middle" font-size="7.5" font-weight="700" fill="#3F6A58">6. 脱离手机，日常中顺应回应孩子</text>
+        </svg>
+      </div>
+
+      <!-- Evaluation Without AI Chart -->
+      <div class="card" style="padding:11px;">
+        <h3 style="color:var(--sage); margin-bottom:4px;">读研核心评估构想：脱离 AI 后的能力留存</h3>
+        <p style="font-size:8.8px; margin-bottom:6px;">
+          检验的核心不是“家长多爱用 AI”，而是撤除 AI 脚手架后，家长在日常自发沟通里的<strong>顺应回应率</strong>与<strong>O.W.L. 等待习惯</strong>是否持久提升。
+        </p>
+        <svg viewBox="0 0 290 124" width="100%" height="114" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="10" width="248" height="86" rx="6" fill="#FAF7F2" stroke="#E8E0D5"/>
+          <!-- Phase tint: AI Withdrawal -->
+          <rect x="184" y="10" width="94" height="86" fill="#EAF2EE" opacity="0.7"/>
+          <text x="231" y="23" text-anchor="middle" font-size="7.5" font-weight="700" fill="#3F6A58">Phase 3: 无 AI 独立阶段</text>
+          <text x="107" y="23" text-anchor="middle" font-size="7.5" fill="#5F6B64">Phase 1–2: AI 辅助反思期</text>
+          <line x1="184" y1="10" x2="184" y2="96" stroke="#3F6A58" stroke-dasharray="3 3"/>
+
+          <!-- Responsiveness Curve -->
+          <path d="M44 78 Q92 68 132 50 T184 36 Q226 34 266 31" fill="none" stroke="#3F6A58" stroke-width="2.5"/>
+          <circle cx="44" cy="78" r="3.5" fill="#3F6A58"/>
+          <circle cx="114" cy="57" r="3.5" fill="#3F6A58"/>
+          <circle cx="184" cy="36" r="3.5" fill="#3F6A58"/>
+          <circle cx="266" cy="31" r="4" fill="#C86D4B"/>
+
+          <!-- X labels -->
+          <text x="44" y="109" text-anchor="middle" font-size="7.5" fill="#5F6B64">Week 1</text>
+          <text x="114" y="109" text-anchor="middle" font-size="7.5" fill="#5F6B64">Week 4</text>
+          <text x="184" y="109" text-anchor="middle" font-size="7.5" fill="#5F6B64">Week 8</text>
+          <text x="256" y="109" text-anchor="middle" font-size="7.5" font-weight="700" fill="#3F6A58">Follow-up</text>
+          <text x="14" y="55" text-anchor="middle" font-size="7.3" fill="#5F6B64" transform="rotate(-90 14 55)">日常自发回应度</text>
+        </svg>
+      </div>
+
+      <!-- Design Guardrail Note -->
+      <div class="quote-strip" style="font-style:normal; font-size:9px;">
+        <strong>设计边界声明</strong>：v3 明确标注为读研阶段研究构想（Proposed Master's Project），与第 6–7 段已实测的 v2 无 AI 原型严格区分，确保申请文书时间线 100% 一致。
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Little Signals · v3 Master's AI Vision &amp; Visual Cue Recognition</span>
+    <span>Page 5 / 6</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 6: ANONYMIZED STORIES UI, ARCHITECTURE & COST ==================== -->
+<section class="page">
+  <div class="page-header">
+    <span class="brand">LITTLE SIGNALS</span>
+    <span>05 · ANONYMIZED STORIES UI &amp; TECHNICAL FEASIBILITY</span>
+  </div>
+
+  <h2 class="serif">匿名家庭案例库界面与多模态技术可行性</h2>
+  <p>左图展示第 6 段中的<strong>三场景匿名案例库（Meals / Play / Shared Reading）</strong>；右图展示 v3 接入原生音视频大模型 API 的三层架构与成本测算。</p>
+
+  <div style="display:grid; grid-template-columns: 0.96fr 1.04fr; gap:15px; margin-top:6px; align-items:start;">
+    <!-- LEFT: Stories Library UI Mockup -->
+    <div class="phone-frame">
+      <div class="phone-screen">
+        <div class="phone-status">
+          <span>9:48</span>
+          <div class="phone-notch"></div>
+          <span>5G · 90%</span>
+        </div>
+        <div class="phone-body">
+          <div>
+            <div style="font-size:12px; font-weight:800; color:var(--ink);">Anonymized Stories</div>
+            <div style="font-size:7.7px; color:var(--muted);">How other families explored puzzling moments</div>
+          </div>
+
+          <!-- 3 Routine Filter Pills -->
+          <div style="display:flex; gap:5px;">
+            <span class="ui-chip" style="background:var(--sage); color:#fff; padding:3px 8px;">All</span>
+            <span class="ui-chip" style="background:#fff; border:1px solid var(--border); color:var(--ink); padding:3px 8px;">Meals</span>
+            <span class="ui-chip" style="background:#fff; border:1px solid var(--border); color:var(--ink); padding:3px 8px;">Play</span>
+            <span class="ui-chip" style="background:#fff; border:1px solid var(--border); color:var(--ink); padding:3px 8px;">Shared Reading</span>
+          </div>
+
+          <!-- Story Card 1: Meals -->
+          <div class="ui-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="ui-chip" style="background:var(--amber-light); color:#9C691F;">Meals · Age 2.5</span>
+              <span style="font-size:7px; color:var(--muted);">Anonymized · With consent</span>
+            </div>
+            <div style="font-size:9px; font-weight:800; color:var(--ink); margin-bottom:3px;">
+              Pushing the water cup away repeatedly
+            </div>
+            <div style="font-size:7.6px; color:var(--muted); line-height:1.38; margin-bottom:4px;">
+              <strong>First thought:</strong> "He's not thirsty."<br/>
+              <strong>Another lens:</strong> Testing cause-and-effect or wanting the blue straw cup instead.
+            </div>
+            <div style="background:var(--sage-light); border-radius:6px; padding:4.5px 7px; font-size:7.5px; color:#2B4C3E;">
+              <strong>What we tried:</strong> Paused 4 seconds, imitated his soft "uh" sound, and held up two cups silently.<br/>
+              <strong>Next:</strong> He tapped the blue cup and smiled!
+            </div>
+          </div>
+
+          <!-- Story Card 2: Shared Reading -->
+          <div class="ui-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="ui-chip" style="background:var(--slate-light); color:var(--slate);">Shared Reading · Age 3</span>
+              <span style="font-size:7px; color:var(--muted);">Anonymized · With consent</span>
+            </div>
+            <div style="font-size:9px; font-weight:800; color:var(--ink); margin-bottom:3px;">
+              Flipping back to the same train page again
+            </div>
+            <div style="font-size:7.6px; color:var(--muted); line-height:1.38; margin-bottom:4px;">
+              <strong>First thought:</strong> "He won't sit still for the story."<br/>
+              <strong>Another lens:</strong> Sharing excitement about the wheels (Joint Attention).
+            </div>
+            <div style="background:var(--sage-light); border-radius:6px; padding:4.5px 7px; font-size:7.5px; color:#2B4C3E;">
+              <strong>What we tried:</strong> Stopped reading the text, pointed to the wheels, made a "chug-chug" sound and waited.<br/>
+              <strong>Next:</strong> He looked at my face and copied the rhythm.
+            </div>
+          </div>
+
+          <div style="background:#FAF7F2; border:1px dashed var(--border); border-radius:8px; padding:6px 8px; text-align:center; font-size:7.5px; color:var(--muted); margin-top:auto;">
+            No faces, names, or audio clips are ever shared.<br/>Every story is reviewed for privacy &amp; empathy.
+          </div>
+        </div>
+        <div class="phone-nav">
+          <span>Moments</span>
+          <span>Capture</span>
+          <span>Explore</span>
+          <span class="active">● Stories</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: 3-Layer Technical Architecture + Cost Table -->
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div class="card" style="padding:12px;">
+        <h3 style="color:var(--sage); margin-bottom:6px;">v3 三层技术架构（底座借力 + 专业护栏）</h3>
+        <svg viewBox="0 0 300 182" width="100%" height="172" xmlns="http://www.w3.org/2000/svg">
+          <!-- Layer 1: App Shell -->
+          <rect x="6" y="6" width="288" height="46" rx="9" fill="#EAF2EE" stroke="#3F6A58" stroke-width="1.4"/>
+          <text x="16" y="23" font-size="9" font-weight="800" fill="#3F6A58">Layer 1 · 低摩擦产品交互层（App Shell）</text>
+          <text x="16" y="38" font-size="7.8" fill="#2F4A3E">15s 单片段裁切 · 语音笔记 · 并排多假设卡 · 家庭信号档案</text>
+
+          <path d="M150 54 L150 66" stroke="#3F6A58" stroke-width="1.6"/>
+          <polygon points="146,63 150,69 154,63" fill="#3F6A58"/>
+
+          <!-- Layer 2: Clinical Guardrails -->
+          <rect x="6" y="70" width="288" height="48" rx="9" fill="#FDF6E7" stroke="#D99B43" stroke-width="1.4"/>
+          <text x="16" y="87" font-size="9" font-weight="800" fill="#9C691F">Layer 2 · 定向专业护栏层（Prompt + Clinical RAG）</text>
+          <text x="16" y="101" font-size="7.8" fill="#5C4418">禁止医疗诊断 · 强制 JSON 并排输出 · 必发上下文反问</text>
+          <text x="16" y="112" font-size="7.4" fill="#7D5E29">挂载 Hanen / ESDM / SCERTS 干预老师范例库</text>
+
+          <path d="M150 120 L150 132" stroke="#4A6274" stroke-width="1.6"/>
+          <polygon points="146,129 150,135 154,129" fill="#4A6274"/>
+
+          <!-- Layer 3: Multimodal API -->
+          <rect x="6" y="136" width="288" height="42" rx="9" fill="#EEF3F6" stroke="#4A6274" stroke-width="1.4"/>
+          <text x="16" y="153" font-size="9" font-weight="800" fill="#4A6274">Layer 3 · 原生音视频大模型底座（GPT-6.3 Astra API）</text>
+          <text x="16" y="167" font-size="7.8" fill="#3A4D5B">逐帧微动作追踪 · 音频/语调对齐 · 端侧 720p 压缩隐私上传</text>
+        </svg>
+      </div>
+
+      <!-- Cost Synergy Table -->
+      <div class="card" style="padding:11px;">
+        <h3 style="color:var(--terra); margin-bottom:6px;">成本可行性：One Exchange 设计顺带降本 78%</h3>
+        <table class="clean">
+          <thead>
+            <tr>
+              <th>视频输入方式（2 fps）</th>
+              <th>估算 Tokens</th>
+              <th>单次 API 成本</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>整段 2 分钟视频（未裁切）</td>
+              <td>~10.2 万</td>
+              <td><strong>~$0.90（¥6.5）</strong></td>
+            </tr>
+            <tr style="background:#EAF2EE;">
+              <td><strong>15 秒单次微片段 + 语音笔记</strong></td>
+              <td><strong>~1.3 万</strong></td>
+              <td><strong style="color:var(--sage);">~$0.20（¥1.4）</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:8.6px; margin-top:6px; margin-bottom:0;">
+          <strong>设计 × 工程双重价值</strong>：从家长实测出发的“单次互动（One Exchange）”减负改版，不仅降低了疲惫家长的认知门槛，还把原生视频 API 成本砍掉近 80%，并让手机端压缩上传体积降至 2–4 MB。
+        </p>
+      </div>
+
+      <!-- Next Steps Ready Box -->
+      <div class="card" style="background:#242A27; color:#FAF7F2; border:none; padding:11px 13px;">
+        <div style="font-size:9.5px; font-weight:800; color:#9BC4B3; letter-spacing:0.04em; text-transform:uppercase; margin-bottom:4px;">
+          Next Milestone · Ready to Build
+        </div>
+        <div style="font-size:9.5px; color:#EAE4DC; line-height:1.45;">
+          概念方案确认后，下一步即可直接落地<strong>可交互 Web Demo</strong>（完整支持 Moments / Capture / Explore 并排卡片 / Stories 案例库 + v3 AI 线索识别反问交互），用于申请作品集演示与录屏截图。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Little Signals · Anonymized Stories UI &amp; Technical Feasibility</span>
+    <span>Page 6 / 6</span>
+  </div>
+</section>
+
+</body>
+</html>

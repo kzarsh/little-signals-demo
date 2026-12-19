@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Signals — Interactive Prototype (EN / 中文)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-dot">LS</div>
+      <div>
+        <div class="brand-title serif">Little Signals</div>
+        <div class="brand-sub" id="brandSub">Parent-Mediated Early Communication Reflection</div>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="seg-group" aria-label="Prototype Version">
+        <button class="seg-btn active" id="btnModeV2">Current Prototype (v2)</button>
+        <button class="seg-btn" id="btnModeV3">Master's Vision (v3 · AI)</button>
+      </div>
+
+      <div class="seg-group" aria-label="Language">
+        <button class="seg-btn active" id="btnLangEn">EN</button>
+        <button class="seg-btn" id="btnLangZh">中文</button>
+      </div>
+
+      <button class="ghost-btn" id="btnFocus">Phone Only</button>
+      <button class="ghost-btn" id="btnApiModal">VLM API Test</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Companion Research Panel -->
+    <aside class="companion-panel">
+      <section class="panel-card">
+        <div class="panel-kicker" id="compKicker">Implemented Prototype · Essay Para 6 &amp; 7</div>
+        <h2 class="serif" id="compTitle">Little Signals (v2): Low-Burden Reflection Without AI</h2>
+        <p id="compDesc"></p>
+        <div class="essay-quote" id="compQuote"></div>
+      </section>
+
+      <section class="panel-card">
+        <h3 style="margin:0 0 6px; font-size:14px; color:var(--sage);" id="walkHeading">Quick Guided Walkthrough</h3>
+        <ul class="walkthrough-steps" id="walkList"></ul>
+      </section>
+
+      <section class="panel-card">
+        <h3 style="margin:0 0 6px; font-size:14px; color:var(--sage);" id="theoryHeading">Clinical Frameworks Mapped to UI</h3>
+        <div class="theory-grid" id="theoryGrid"></div>
+      </section>
+    </aside>
+
+    <!-- Right Interactive iPhone Prototype -->
+    <section class="phone-column">
+      <div class="phone-shell">
+        <div class="phone-screen">
+          <div class="phone-status">
+            <span>9:41</span>
+            <div class="phone-island"></div>
+            <span>5G · 92%</span>
+          </div>
+
+          <div class="phone-content" id="phoneContent"></div>
+
+          <nav class="phone-nav" aria-label="App Navigation">
+            <button class="nav-btn" data-tab="moments">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="14" x2="13" y2="14"/></svg>
+              <span id="navLabelMoments">Moments</span>
+            </button>
+            <button class="nav-btn" data-tab="capture">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+              <span id="navLabelCapture">Capture</span>
+            </button>
+            <button class="nav-btn active" data-tab="explore">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/></svg>
+              <span id="navLabelExplore">Explore</span>
+            </button>
+            <button class="nav-btn" data-tab="stories">
+              <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span id="navLabelStories">Stories</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Optional Real VLM API Test Modal -->
+  <div class="modal-backdrop" id="apiModal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 class="serif" id="apiModalTitle" style="margin:0; font-size:18px;">Real Multimodal VLM Test</h3>
+        <button class="ghost-btn" id="btnCloseApi" style="padding:4px 10px;">Close</button>
+      </div>
+      <p id="apiModalDesc" style="font-size:12px; color:var(--muted); line-height:1.5; margin-bottom:12px;"></p>
+
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <label style="font-size:11.5px; font-weight:700;">
+          <span id="lblApiProvider">Provider Preset</span>
+          <select class="select-clean" id="selProvider" style="margin-top:3px;">
+            <option value="qwen">阿里云百炼 DashScope · qwen3-vl-plus (国内合规推荐)</option>
+            <option value="glm">智谱 BigModel · glm-4.5v (国内合规)</option>
+            <option value="openrouter">OpenRouter · google/gemini-2.5-pro (海外网络)</option>
+          </select>
+        </label>
+
+        <label style="font-size:11.5px; font-weight:700;">
+          <span id="lblApiEndpoint">Endpoint</span>
+          <input class="input-clean" id="inpEndpoint" style="margin-top:3px;" />
+        </label>
+
+        <label style="font-size:11.5px; font-weight:700;">
+          <span id="lblApiModel">Model ID</span>
+          <input class="input-clean" id="inpModel" style="margin-top:3px;" />
+        </label>
+
+        <label style="font-size:11.5px; font-weight:700;">
+          <span id="lblApiKey">API Key</span>
+          <input class="input-clean" type="password" id="inpApiKey" placeholder="sk-..." style="margin-top:3px;" />
+        </label>
+
+        <label style="font-size:11.5px; font-weight:700;">
+          <span id="lblApiVideo">Short local video</span>
+          <input type="file" id="inpApiVideo" accept="video/*" style="display:block; margin-top:4px; font-size:12px;" />
+        </label>
+
+        <button class="primary-btn" id="btnRunVlm" style="margin-top:4px;">Extract Keyframes &amp; Run</button>
+
+        <pre id="apiOutputBox" style="display:none; background:#fff; border:1px solid var(--border); border-radius:10px; padding:10px; font-size:11.5px; white-space:pre-wrap; line-height:1.5; max-height:220px; overflow:auto; margin:4px 0 0;"></pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
